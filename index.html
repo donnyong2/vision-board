@@ -413,12 +413,14 @@
     <h3 id="sheetTitle">배경화면 완성!</h3>
     <p class="sheet-meta" id="sheetMeta"></p>
     <div class="result-wrap"><img id="resultImg" alt="생성된 비전보드 배경화면"></div>
+    <button type="button" class="btn key big" id="btnSharePrimary" hidden>앨범에 저장하기</button>
     <a class="btn key big" id="saveLink" download="visionboard.png">저장하기</a>
     <div class="sheet-row">
       <button type="button" class="btn" id="btnShare" hidden>공유하기</button>
+      <a class="btn" id="saveLinkSub" download="visionboard.png" hidden>파일로 저장</a>
       <button type="button" class="btn" id="sheetCloseBtn">닫기</button>
     </div>
-    <p class="sheet-note">저장이 안 되면 사진을 길게 눌러 <b>'사진에 저장'</b>을 눌러주세요.</p>
+    <p class="sheet-note" id="sheetNote">저장이 안 되면 사진을 길게 눌러 <b>'사진에 저장'</b>을 눌러주세요.</p>
   </div>
 </div>
 
@@ -1647,11 +1649,18 @@
         // 결과 <img> 는 data: URL 로 크게 표시 (길게 눌러 '사진에 저장' 가능)
         $('resultImg').src = dataUrl || resultUrl;
         var link = $('saveLink');
+        var linkSub = $('saveLinkSub');
         link.href = resultUrl;
         link.setAttribute('download', resultFileName);
+        if (linkSub) {
+          linkSub.href = resultUrl;
+          linkSub.setAttribute('download', resultFileName);
+        }
         $('sheetMeta').textContent = m.label + ' · ' + m.w + ' × ' + m.h + ' px · 사진 ' + lay.n + '장';
 
         var shareBtn = $('btnShare');
+        var sharePrimary = $('btnSharePrimary');
+        var sheetNote = $('sheetNote');
         var canShare = false;
         try {
           if (blob && navigator.share && navigator.canShare) {
@@ -1659,7 +1668,29 @@
             canShare = !!navigator.canShare({ files: [file] });
           }
         } catch (e) { canShare = false; }
-        shareBtn.hidden = !canShare;
+
+        var isIOS = false;
+        try {
+          isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        } catch (e) {}
+
+        if (isIOS && canShare && sharePrimary) {
+          sharePrimary.hidden = false;
+          sharePrimary.textContent = '앨범에 저장하기 (이미지 저장 선택)';
+          link.hidden = true;
+          shareBtn.hidden = true;
+          if (linkSub) linkSub.hidden = false;
+          if (sheetNote) sheetNote.innerHTML = '위 버튼을 누른 뒤 <b>‘이미지 저장’</b>을 탭하거나,<br>사진을 꾹 눌러 <b>‘사진에 저장’</b>을 눌러주세요!';
+        } else {
+          if (sharePrimary) sharePrimary.hidden = true;
+          link.hidden = false;
+          shareBtn.hidden = !canShare;
+          if (linkSub) linkSub.hidden = true;
+          if (sheetNote) sheetNote.innerHTML = isIOS
+            ? 'iPhone은 위 사진을 꾹 눌러 <b>‘사진에 저장’</b>을 눌러주세요!'
+            : '저장이 안 되면 사진을 길게 눌러 <b>‘사진에 저장’</b>을 눌러주세요.';
+        }
 
         $('sheet').hidden = false;
         try { document.body.classList.add('no-scroll'); } catch (e1) {}
@@ -1963,7 +1994,7 @@
     $('sheet').addEventListener('click', function (e) {
       if (e.target === $('sheet')) closeSheet();
     });
-    $('btnShare').addEventListener('click', function () {
+    function triggerShare() {
       if (!resultBlob) return;
       try {
         var file = new File([resultBlob], resultFileName, { type: 'image/png' });
@@ -1972,7 +2003,9 @@
       } catch (err) {
         toast('공유를 열 수 없어요 · 사진을 길게 눌러 저장해 주세요');
       }
-    });
+    }
+    $('btnShare').addEventListener('click', triggerShare);
+    if ($('btnSharePrimary')) $('btnSharePrimary').addEventListener('click', triggerShare);
     document.addEventListener('keydown', function (e) {
       if ((e.key === 'Escape' || e.keyCode === 27) && $('sheet') && !$('sheet').hidden) closeSheet();
     });
