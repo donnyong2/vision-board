@@ -1,43 +1,37 @@
-/* 돈뇽이네 홈페이지(집까지 쿵쿵)와 같은 옷. 화면 모양만 바꾸고 기능은 index.html에 있어요. */
-@font-face{font-family:Seoyun;font-display:swap;src:url(leeseoyun.ttf)}
+/* 돈뇽이네 홈페이지와 같은 종이 배경과 제목. 숫자를 읽는 화면이라 글자와 선은 또렷하게. 기능은 index.html에 있어요. */
 :root{color-scheme:light}
 html{background:#FFF6CC}
-body{font-family:Seoyun,Pretendard,sans-serif;font-synthesis:none;color:#1F241D;background:#FFF6CC url(grain.png)}
-button,input,select{font-synthesis:none}
+body{font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#1F241D;background:#FFF6CC url(grain.png)}
 :focus-visible{outline:3px solid #D8402F;outline-offset:2px}
-.brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}.brand img{height:26px;width:auto;margin:0}.brand span{font:700 22px/1 Gaegu,sans-serif;margin-left:4px}
+.brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}.brand img{height:26px;width:auto;margin:0}.brand span{font:400 19px/1 Jua,sans-serif;margin-left:2px}
 .title{display:block;height:42px;width:auto;max-width:100%}
-:root{--ground:#FFF6CC;--card:#FFFDF4;--fill:#F6EFCF;--text:#1F241D;--quiet:#565E50;--faint:#777C6C;--key:#1F241D;--on-key:#FFFFFF;--red:#B93424;--amber:#8A5200;--green:#2E6F24}
-body{font-size:18px;line-height:1.5}
-.top p{font-size:19px;color:inherit;margin-top:8px}
-/* 손으로 그린 테두리 */
-.card,.btn,.inp,.ctl,.lay,.chip,.seg button,.tab{border:12px solid transparent;border-radius:0;border-image:url(b-white.svg) 26 fill/15px stretch;background-color:transparent}
-.card{padding:8px}.seg,.tabs{background:none;border-radius:0;padding:0;gap:4px}
-.btn,.seg button,.tab{font:700 21px/1.1 Gaegu,sans-serif;padding:0 2px;color:inherit;min-height:52px}
-.btn.big{font-size:24px;min-height:58px}
-.btn.key{color:#fff;border-image-source:url(b-ink.svg)}.btn.armed{background:none;color:#8E2A1E;border-image-source:url(b-sun.svg)}
-.seg button.is-on,.chip.is-on,.lay.is-on{background:none;color:inherit;border-image-source:url(b-sun.svg)}
-.tab.is-on{background:none;color:inherit;border-image-source:url(b-pick.svg)}
-.btn.ab{min-height:48px;border-radius:0;padding:0 4px}#btnGenerate{font:700 21px/1.1 Gaegu,sans-serif}#btnExpand{font:700 19px/1.1 Gaegu,sans-serif}
-.chip{padding:0 6px;font-size:18px;min-height:52px}
-.lay{padding:4px 0;min-height:118px}.lay-name{font:700 17px/1.15 Gaegu,sans-serif}.lay-sub{font-size:14px;opacity:1}
-.ctl,.inp{font:400 19px/1.2 Seoyun,sans-serif;min-height:54px;padding:0 4px}.ctl{padding-right:28px;background-position:right 4px center}
-.ctl:focus,.inp:focus{box-shadow:none;border-image-source:url(b-pick.svg)}
+:root{--ground:#FFF6CC;--card:#FFF;--fill:#F6F7F0;--text:#1F241D;--quiet:#50584B;--faint:#6F7566;--key:#1F241D;--on-key:#FFF;--red:#B93424;--amber:#8A5200;--green:#2E6F24;--soft:#C9CBBE}
+body{font-size:16px;line-height:1.55}
+.top p{font-size:15.5px;color:inherit;margin-top:8px}
+/* 선: 큰 묶음만 진하게, 안쪽은 연하게, 고른 것만 다시 진하게 */
+.card{border:2px solid #1F241D;padding:18px}
+.btn,.lay,.chip,.seg button,.tab{border:1.5px solid var(--soft);border-radius:12px;background:#FFF;color:inherit}
+.inp,.ctl{border:1.5px solid #8B907F;background-color:#FFF}
+.seg,.tabs{background:none;border-radius:0;padding:0;gap:6px}
+.btn,.seg button,.tab{font-size:15.5px;font-weight:600;min-height:48px;padding:0 6px}
+.tab{font:400 17px/1 Jua,sans-serif;border:2px solid #1F241D}.tab.is-on{background:#9ED382;color:inherit}
+.btn.key{background:#1F241D;border-color:#1F241D;color:#fff;font-weight:700}.btn.key:active{background:#2E6F24}
+.btn.armed{background:#FBE3DE;border-color:#8E2A1E;color:#8E2A1E}
+.seg button.is-on,.chip.is-on,.lay.is-on{background:#FFD84D;border-color:#1F241D;color:inherit;font-weight:800}
+.btn.big{font-size:18px;min-height:54px}.btn.ab{border-radius:12px;padding:0 12px}#btnGenerate{font-size:15.5px;font-weight:700}#btnExpand{font-size:15px;font-weight:600}
+.lay-name{font-size:14px}.lay-sub{font-size:13px;opacity:1}
+.ctl,.inp{font-size:16.5px;min-height:50px}
+.ctl:focus,.inp:focus{border-color:#2E6F24;box-shadow:0 0 0 2px #2E6F2440}
 /* 글자 */
-.card h2,.sheet h3{font:700 25px/1.2 Gaegu,sans-serif}.sheet h3{font-size:32px}
-.lab,.slide-head{font:700 20px/1.3 Gaegu,sans-serif}.slide-head small{font:400 16px Seoyun,sans-serif}.slide-val{font-size:20px}
-.fine,.togsub,.sub,.sheet-note,.sheet-meta,.err,.unit{font-size:16px;font-weight:400}.sheet-note b{font-weight:400;text-decoration:underline}
-.hint{font-size:16px}.size-note{font-size:16px;font-weight:400;background:none;padding:0 2px}
-.togtitle{font:700 21px/1.3 Gaegu,sans-serif}.swname{font-size:15px;font-weight:400}.sw.is-on .swname{font-weight:400}
-.pillno{font:700 18px/1 Gaegu,sans-serif;background:#9ED382;color:#1F241D;border-radius:0}.slotthumb{border-radius:0;font-size:16px}
-.tog:checked+.togui{background:#2E6F24}.rng::-webkit-slider-thumb{background:#2E6F24}.rng::-moz-range-thumb{background:#2E6F24}.rng::-webkit-slider-runnable-track{background:#DDD3A4}.rng::-moz-range-track{background:#DDD3A4}
-.toast{font-size:18px;font-weight:400;border-radius:0}
-.stagewrap{background:#FFE88A url(grain.png);border-bottom:3px solid #1F241D;box-shadow:none}.stagewrap .card{border:0;border-image:none;padding:0;background:none}
-.sheet-card{border-radius:0;background:#FFFDF4}.result-wrap{border-radius:0;background:#FFE88A}
-.brand{margin-top:4px}
-@media(max-width:480px){.title{height:34px}.btn,.seg button,.tab{font-size:20px}}
-@media(min-width:980px){.stagewrap{background:none;border:0}.stagewrap .card{border:12px solid transparent;border-image:url(b-sun.svg) 26 fill/15px stretch;padding:10px;background:none}
-#btnGenerate{font:700 25px/1.1 Gaegu,sans-serif;border-radius:0;min-height:60px}.size-note{font-size:16px}.hint{font-size:17px}}
-.btn.key{background:none}
-.field::after{content:'';position:absolute;right:18px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--chev) center/contain no-repeat;pointer-events:none}
-@media(max-width:480px){.lays{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.lay-name{font-size:16px}.top p{font-size:17px}}
+.card h2{font:400 20px/1.25 Jua,sans-serif}.sheet h3{font:400 26px/1.2 Jua,sans-serif}
+.lab,.slide-head{font-size:15.5px}.slide-head small{font-size:14px}.slide-val{font-size:15px}
+.fine,.togsub,.sub,.sheet-note,.sheet-meta,.err,.unit{font-size:14.5px;line-height:1.55}
+.hint{font-size:14px}.size-note{font-size:14px;font-weight:600;background:none;padding:0 2px}
+.togtitle{font-size:16px}.togrow{padding:8px 0}.swname{font-size:13px}
+.pillno{font-size:14px;background:#9ED382;color:#1F241D;border-radius:8px}.slotthumb{font-size:14px}
+.tog:checked+.togui{background:#2E6F24}.togui{background:#E3E5DA}.rng::-webkit-slider-thumb{background:#2E6F24}.rng::-moz-range-thumb{background:#2E6F24}.rng::-webkit-slider-runnable-track{background:#D9DCCE}.rng::-moz-range-track{background:#D9DCCE}
+.toast{font-size:15px;color:#fff}
+.stagewrap{background:#FFE88A url(grain.png);border-bottom:2px solid #1F241D;box-shadow:none}.stagewrap .card{border:0;padding:0;background:none}
+.result-wrap{background:#FFE88A}.brand{margin-top:4px}
+@media(max-width:480px){.title{height:34px}.top p{font-size:15px}.lays{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:16px 14px}}
+@media(min-width:980px){.stagewrap{background:none;border:0}.stagewrap .card{border:2px solid #1F241D;padding:18px;background:#FFE27A}#btnGenerate{font-size:18px;min-height:56px}}
